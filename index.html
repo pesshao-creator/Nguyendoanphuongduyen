@@ -3,16 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio Cá Nhân - Nguyễn Đoàn Phương Duyên</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Portfolio cá nhân của Nguyễn Đoàn Phương Duyên</title>
+    <script>
+        if (!window.location.search.includes('v=10')) {
+            const sep = window.location.search ? '&' : '?';
+            window.location.replace(window.location.pathname + window.location.search + sep + 'v=10' + window.location.hash);
+        }
+    </script>
     <style>
         :root {
             --primary: #db2777;
-            --primary-dark: #be185d;
-            --accent-bg: #fdf2f8;
-            --bg: #f8fafc;
+            --primary-dark: #9d174d;
+            --accent: #f59e0b;
+            --accent-dark: #d97706;
+            --dark-bar: #18181b;
+            --bg: #ffffff;
+            --soft-bg: #f8fafc;
             --text: #1e293b;
             --muted: #475569;
-            --card: #ffffff;
             --border: #e2e8f0;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
@@ -20,263 +31,444 @@
         body { background: var(--bg); color: var(--text); line-height: 1.65; }
 
         header {
-            background: var(--card);
-            padding: 14px 8%;
+            background: var(--dark-bar);
+            color: #ffffff;
+            padding: 14px 6%;
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 14px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            gap: 12px;
             position: sticky;
             top: 0;
-            z-index: 20;
+            z-index: 30;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
         }
-        header h2 {
-            color: var(--primary);
-            font-size: 1.12rem;
-            white-space: nowrap;
-            letter-spacing: 0.3px;
+        .brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #f472b6;
+            line-height: 1.15;
+            letter-spacing: 0.4px;
         }
         nav {
             display: flex;
             flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 8px 14px;
+            gap: 8px 16px;
         }
         nav a {
+            color: #f8fafc;
             text-decoration: none;
-            color: var(--text);
             font-weight: 600;
             font-size: 0.92rem;
             padding: 4px 6px;
             border-radius: 6px;
-            white-space: nowrap;
         }
-        nav a:hover { color: var(--primary); background: var(--accent-bg); }
+        nav a:hover {
+            color: #f472b6;
+            background: rgba(255, 255, 255, 0.08);
+        }
 
         .hero {
-            text-align: center;
-            padding: 56px 20px 64px;
-            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
-        }
-        .avatar-box {
-            width: 124px;
-            height: 124px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #ec4899, #be185d);
+            background: linear-gradient(135deg, #500724 0%, #831843 45%, #be185d 100%);
             color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.2rem;
-            font-weight: 800;
-            margin: 0 auto 18px;
-            border: 4px solid #ffffff;
-            box-shadow: 0 8px 20px rgba(190, 24, 93, 0.22);
-            letter-spacing: 1px;
+            text-align: center;
+            padding: 60px 20px 54px;
         }
-        .badges {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-        .badge {
-            background: var(--card);
-            color: var(--primary-dark);
-            border: 1px solid #fbcfe8;
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.3);
             padding: 6px 14px;
             border-radius: 999px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 700;
-            box-shadow: 0 2px 6px rgba(219,39,119,0.08);
+            margin-bottom: 16px;
         }
-        .hero h1 { font-size: 2.15rem; margin-bottom: 12px; color: #0f172a; }
-        .hero p { font-size: 1.05rem; color: var(--muted); max-width: 680px; margin: 0 auto 24px; }
-        .btn {
-            background: var(--primary);
-            color: #fff;
-            padding: 12px 24px;
+        .hero h1 {
+            font-size: 2.15rem;
+            line-height: 1.25;
+            margin-bottom: 14px;
+            font-weight: 800;
+        }
+        .hero p {
+            max-width: 620px;
+            margin: 0 auto 26px;
+            color: #fce7f3;
+            font-size: 1.03rem;
+        }
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .btn-main {
+            background: var(--accent);
+            color: #111827;
             border: none;
-            border-radius: 8px;
+            padding: 13px 26px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
             cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            transition: 0.25s;
-        }
-        .btn:hover { background: var(--primary-dark); }
-
-        section { padding: 56px 8%; }
-        .banner-box {
-            border-radius: 14px;
-            padding: 24px 20px;
-            margin-bottom: 22px;
-            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            min-width: 230px;
             text-align: center;
+        }
+        .btn-main:hover { background: var(--accent-dark); color: #ffffff; }
+        .btn-outline {
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 11px 26px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            letter-spacing: 0.4px;
+            min-width: 230px;
+            text-align: center;
+        }
+        .btn-outline:hover { background: rgba(255, 255, 255, 0.14); }
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            flex-wrap: wrap;
+        }
+        .social-row span {
+            background: rgba(15, 23, 42, 0.35);
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        section { padding: 48px 6%; }
+        .section-banner {
+            border-radius: 14px;
+            padding: 22px 18px;
+            text-align: center;
+            color: #ffffff;
+            background: linear-gradient(135deg, #be185d 0%, #db2777 60%, #ec4899 100%);
+            margin-bottom: 24px;
             box-shadow: 0 6px 18px rgba(190, 24, 93, 0.16);
         }
-        .banner-goals { background: linear-gradient(135deg, #be185d 0%, #db2777 55%, #f472b6 100%); }
-        .banner-skills { background: linear-gradient(135deg, #9d174d 0%, #be185d 55%, #ec4899 100%); }
-        .banner-projects { background: linear-gradient(135deg, #831843 0%, #db2777 55%, #fb7185 100%); }
-        .banner-box .banner-tag {
+        .section-banner .b-label {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.22);
+            padding: 3px 12px;
             border-radius: 999px;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .section-banner h4 { font-size: 1.25rem; margin-bottom: 4px; }
+        .section-banner p { font-size: 0.92rem; color: #fce7f3; }
+
+        .intro-box { text-align: center; max-width: 680px; margin: 0 auto; }
+        .intro-box h2 {
+            color: var(--primary);
+            font-size: 1.95rem;
+            margin-bottom: 16px;
+            font-weight: 800;
+        }
+        .intro-box p { color: var(--muted); margin-bottom: 16px; font-size: 1rem; }
+        .btn-resume {
+            display: inline-block;
+            margin-top: 8px;
+            background: var(--accent);
+            color: #111827;
+            padding: 13px 24px;
+            border-radius: 6px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .btn-resume:hover { background: var(--accent-dark); color: #ffffff; }
+
+        .skills-wrap {
+            background: var(--soft-bg);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+        .section-heading {
+            text-align: center;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 28px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        .section-heading::after {
+            content: "";
+            display: block;
+            width: 86px;
+            height: 4px;
+            background: var(--accent);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .skill-item { margin-bottom: 20px; }
+        .skill-top {
+            display: flex;
+            justify-content: space-between;
             font-weight: 700;
             margin-bottom: 8px;
+            color: #0f172a;
         }
-        .banner-box h4 { font-size: 1.35rem; margin-bottom: 4px; }
-        .banner-box p { font-size: 0.95rem; color: #fce7f3; }
-
-        h3.title { text-align: center; font-size: 1.65rem; margin-bottom: 32px; color: var(--primary-dark); }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-
-        .card {
-            background: var(--card);
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            border: 1px solid var(--border);
-            transition: transform 0.2s;
-        }
-        .card:hover { transform: translateY(-4px); }
-        .card.highlight {
-            border-top: 4px solid var(--primary);
-            background: linear-gradient(180deg, #fff5fa 0%, #ffffff 35%);
-        }
-        .thumb-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
+        .skill-percent { color: var(--accent-dark); font-weight: 800; }
+        .progress-track {
             width: 100%;
-            height: 92px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
-            border: 1px solid #fbcfe8;
-            color: var(--primary-dark);
-            font-size: 1.8rem;
-            font-weight: 700;
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #db2777, #f59e0b);
+            border-radius: 999px;
+        }
+
+        .career-box {
+            margin-top: 28px;
+            background: #f1f5f9;
+            border-radius: 14px;
+            padding: 26px 20px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .career-box h3 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #0f172a;
             margin-bottom: 14px;
         }
-        .card h4 { font-size: 1.15rem; margin-bottom: 10px; color: #0f172a; }
-        .card p { color: var(--muted); font-size: 0.96rem; }
+        .career-box p { color: var(--muted); font-size: 0.98rem; max-width: 640px; margin: 0 auto; }
 
-        footer { text-align: center; padding: 24px 16px; background: #1e293b; color: #fff; margin-top: 24px; }
-        footer p { font-size: 0.95rem; }
-        footer .sub { margin-top: 6px; font-size: 0.88rem; color: #cbd5e1; }
-
-        @media (max-width: 640px) {
-            header { flex-direction: column; align-items: flex-start; padding: 12px 5%; gap: 8px; }
-            nav { width: 100%; justify-content: flex-start; gap: 6px 10px; }
-            nav a { font-size: 0.88rem; padding: 4px 6px; }
-            .hero { padding: 44px 16px 52px; }
-            .avatar-box { width: 108px; height: 108px; font-size: 1.9rem; }
-            .hero h1 { font-size: 1.7rem; }
-            section { padding: 44px 5%; }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 24px;
         }
+        .project-card {
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border);
+        }
+        .project-visual {
+            height: 180px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #ffffff;
+        }
+        .pv-1 { background: linear-gradient(135deg, #be185d 0%, #ec4899 55%, #60a5fa 100%); }
+        .pv-2 { background: linear-gradient(135deg, #1d4ed8 0%, #db2777 100%); }
+        .pv-3 { background: linear-gradient(135deg, #9d174d 0%, #f59e0b 100%); }
+        .pv-4 { background: linear-gradient(135deg, #831843 0%, #3b82f6 100%); }
+        .pv-chip {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.22);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .pv-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+        .project-body { padding: 20px; }
+        .project-body h4 { font-size: 1.2rem; color: #0f172a; margin-bottom: 6px; }
+        .tech-line {
+            color: var(--accent-dark);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+        .project-body p { color: var(--muted); font-size: 0.96rem; margin-bottom: 16px; }
+        .btn-live {
+            display: inline-block;
+            background: var(--accent);
+            color: #111827;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+        .btn-live:hover { background: var(--accent-dark); color: #ffffff; }
+
+        footer {
+            background: var(--dark-bar);
+            color: #ffffff;
+            text-align: center;
+            padding: 26px 16px;
+            margin-top: 20px;
+        }
+        footer p { font-size: 0.95rem; }
+        footer .sub { color: #cbd5e1; font-size: 0.86rem; margin-top: 6px; }
     </style>
 </head>
 <body>
 
     <header>
-        <h2>NGUYỄN ĐOÀN PHƯƠNG DUYÊN</h2>
+        <div class="brand">Phương<br>Duyên</div>
         <nav>
-            <a href="#about">Giới thiệu</a>
-            <a href="#goals">Mục tiêu</a>
-            <a href="#skills">Kỹ năng</a>
+            <a href="#about">Về bản thân</a>
+            <a href="#skills">Tóm tắt</a>
             <a href="#projects">Dự án</a>
             <a href="#contact">Liên hệ</a>
         </nav>
     </header>
 
-    <div class="hero" id="about">
-        <div class="avatar-box" aria-label="Ảnh đại diện Nguyễn Đoàn Phương Duyên">PD</div>
-        <div class="badges">
-            <span class="badge">🎓 Tuyển sinh Đại học</span>
-            <span class="badge">🏆 Xin học bổng</span>
-            <span class="badge">💼 Tìm kiếm việc làm</span>
+    <div class="hero">
+        <div class="hero-badge">Lớp 12C1 • Tuyển sinh Đại học &amp; Học bổng</div>
+        <h1>Xin chào, tôi là Nguyễn Đoàn Phương Duyên</h1>
+        <p>Một học sinh yêu thích môn Tin học, năng động và chủ động trau dồi kỹ năng thiết kế, trình bày thông tin và phát triển sản phẩm học tập số.</p>
+        <div class="hero-actions">
+            <a class="btn-main" href="#projects">XEM DỰ ÁN CỦA TÔI</a>
+            <a class="btn-outline" href="#contact">LIÊN HỆ NGAY</a>
         </div>
-        <h1>Xin chào, mình là Nguyễn Đoàn Phương Duyên</h1>
-        <p>Học sinh lớp 12C1 | Hồ sơ cá nhân tổng hợp định hướng xét tuyển Đại học, hồ sơ xin học bổng và năng lực tìm kiếm việc làm, thực tập.</p>
-        <button class="btn" onclick="sayHello()">Kết nối với mình</button>
+        <div class="social-row">
+            <span>🎓 12C1</span>
+            <span>💻 GitHub Pages</span>
+            <span>✨ Portfolio</span>
+        </div>
     </div>
 
-    <section id="goals">
-        <div class="banner-box banner-goals">
-            <span class="banner-tag">BANNER MỤC TIÊU</span>
-            <h4>Định hướng học tập &amp; phát triển bản thân</h4>
-            <p>Tuyển sinh Đại học • Xin học bổng • Tìm kiếm việc làm</p>
+    <section id="about">
+        <div class="section-banner">
+            <span class="b-label">BANNER GIỚI THIỆU</span>
+            <h4>Học tập • Sáng tạo • Định hướng tương lai</h4>
+            <p>Hồ sơ cá nhân phục vụ xét tuyển Đại học, xin học bổng và cơ hội thực tập</p>
         </div>
-        <h3 class="title">Mục tiêu trọng tâm</h3>
-        <div class="grid">
-            <div class="card highlight">
-                <h4>🎓 Tuyển sinh Đại học</h4>
-                <p>Tập trung ôn luyện vững vàng cho kỳ thi Tốt nghiệp THPT và các phương thức xét tuyển để trúng tuyển ngành học phù hợp.</p>
-            </div>
-            <div class="card highlight">
-                <h4>🏆 Xin học bổng</h4>
-                <p>Duy trì kết quả học tập tốt, phát triển sản phẩm cá nhân và tham gia hoạt động nổi bật để ứng tuyển các suất học bổng.</p>
-            </div>
-            <div class="card highlight">
-                <h4>💼 Tìm kiếm việc làm</h4>
-                <p>Chủ động trau dồi kỹ năng tin học, làm việc nhóm và khả năng tự học để tìm kiếm cơ hội thực tập hoặc công việc phù hợp.</p>
-            </div>
+        <div class="intro-box">
+            <h2>Xin chào! Tôi là Phương Duyên</h2>
+            <p>Tôi là học sinh lớp 12C1 với niềm yêu thích môn Tin học và các sản phẩm trực quan phục vụ học tập. Mục tiêu của tôi là áp dụng kiến thức đã học để tạo ra các trang web, tài liệu và dự án rõ ràng, hữu ích.</p>
+            <p>Kỹ năng cốt lõi của tôi bao gồm: HTML5, CSS3, JavaScript cơ bản, thiết kế slide/poster và tổng hợp tài liệu ôn tập. Tôi luôn tìm kiếm cơ hội để phát triển và tham gia vào các dự án thực hành.</p>
+            <a class="btn-resume" href="#skills">TẢI TÓM TẮT (RESUME) ↓</a>
         </div>
     </section>
 
-    <section id="skills" style="background: #f1f5f9;">
-        <div class="banner-box banner-skills">
-            <span class="banner-tag">BANNER KỸ NĂNG</span>
-            <h4>Năng lực nền tảng &amp; công nghệ số</h4>
-            <p>Kiến thức môn học • Tin học văn phòng &amp; Web • Làm việc nhóm</p>
+    <section id="skills" class="skills-wrap">
+        <div class="section-banner">
+            <span class="b-label">BANNER KỸ NĂNG</span>
+            <h4>Năng lực chuyên môn &amp; kỹ năng mềm</h4>
+            <p>Xây dựng nền tảng vững chắc cho kỳ thi tốt nghiệp và xét tuyển Đại học</p>
         </div>
-        <h3 class="title">Kỹ năng &amp; Thế mạnh</h3>
-        <div class="grid">
-            <div class="card">
-                <h4>📚 Nền tảng học tập</h4>
-                <p>Nắm vững kiến thức các môn học chính, chủ động ôn tập và tổng hợp tài liệu phục vụ học tập và xét tuyển.</p>
+
+        <h2 class="section-heading">Kỹ năng chuyên môn</h2>
+
+        <div class="skill-item">
+            <div class="skill-top">
+                <span>HTML &amp; CSS</span>
+                <span class="skill-percent">90%</span>
             </div>
-            <div class="card">
-                <h4>💻 Kỹ năng Tin học</h4>
-                <p>Sử dụng thành thạo tin học văn phòng, thiết kế slide thuyết trình, lập trình web cơ bản (HTML/CSS/JS) và đưa web lên GitHub Pages.</p>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: 90%;"></div>
             </div>
-            <div class="card">
-                <h4>🤝 Kỹ năng làm việc &amp; Thích nghi</h4>
-                <p>Làm việc nhóm hiệu quả, quản lý thời gian tốt và nhanh chóng tiếp thu công cụ, quy trình mới trong học tập lẫn công việc.</p>
+        </div>
+
+        <div class="skill-item">
+            <div class="skill-top">
+                <span>JavaScript (Cơ bản)</span>
+                <span class="skill-percent">75%</span>
             </div>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: 75%;"></div>
+            </div>
+        </div>
+
+        <div class="skill-item">
+            <div class="skill-top">
+                <span>Làm việc nhóm &amp; Trình bày</span>
+                <span class="skill-percent">85%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" style="width: 85%;"></div>
+            </div>
+        </div>
+
+        <div class="career-box">
+            <h3>◎ MỤC TIÊU NGHỀ NGHIỆP</h3>
+            <p>Mục tiêu ngắn hạn là hoàn thành tốt chương trình lớp 12, trúng tuyển ngành học phù hợp và trau dồi thêm kỹ năng thiết kế giao diện web. Dài hạn, mong muốn trở thành một chuyên gia phát triển ứng dụng web và sản phẩm số toàn diện.</p>
         </div>
     </section>
 
     <section id="projects">
-        <div class="banner-box banner-projects">
-            <span class="banner-tag">BANNER DỰ ÁN</span>
-            <h4>Sản phẩm học tập &amp; thực hành tiêu biểu</h4>
-            <p>Slide &amp; Poster • Sơ đồ tư duy • Đề cương ôn tập • Website cá nhân</p>
+        <div class="section-banner">
+            <span class="b-label">BANNER DỰ ÁN</span>
+            <h4>Sản phẩm thực hành nổi bật</h4>
+            <p>Tổng hợp các dự án web, slide thuyết trình, sơ đồ tư duy và tài liệu học tập</p>
         </div>
-        <h3 class="title">Sản phẩm &amp; Dự án tiêu biểu</h3>
-        <div class="grid">
-            <div class="card">
-                <div class="thumb-badge">📊 🎨</div>
-                <h4>Slide Thuyết trình &amp; Poster Chuyên đề</h4>
-                <p>Thiết kế bài trình chiếu và poster trực quan trình bày các chủ đề học tập, giúp phần thuyết trình trên lớp mạch lạc và dễ theo dõi.</p>
+
+        <h2 class="section-heading">CÁC DỰ ÁN ĐÃ THỰC HIỆN</h2>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-visual pv-1">
+                    <span class="pv-chip">Dự án 01</span>
+                    <div class="pv-title">SLIDE &amp; POSTER CHUYÊN ĐỀ</div>
+                </div>
+                <div class="project-body">
+                    <h4>Slide Thuyết trình &amp; Poster</h4>
+                    <div class="tech-line">PowerPoint | Thiết kế trực quan</div>
+                    <p>Thiết kế bài trình chiếu và poster trình bày các chủ đề học tập, giúp phần thuyết trình trên lớp mạch lạc và dễ theo dõi.</p>
+                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                </div>
             </div>
-            <div class="card">
-                <div class="thumb-badge">🧠 🗺️</div>
-                <h4>Sơ đồ Tư duy &amp; Bản đồ Khái niệm</h4>
-                <p>Hệ thống hóa kiến thức môn học thành các nhánh ý chính, mốc thời gian và mối liên hệ rõ ràng để ôn tập nhanh trước kỳ thi.</p>
+
+            <div class="project-card">
+                <div class="project-visual pv-2">
+                    <span class="pv-chip">Dự án 02</span>
+                    <div class="pv-title">SƠ ĐỒ TƯ DUY ÔN TẬP</div>
+                </div>
+                <div class="project-body">
+                    <h4>Sơ đồ Tư duy &amp; Bản đồ Khái niệm</h4>
+                    <div class="tech-line">Hệ thống hóa kiến thức | Ghi chú</div>
+                    <p>Hệ thống hóa kiến thức môn học thành các nhánh ý chính, mốc thời gian và mối liên hệ rõ ràng để ôn tập nhanh trước kỳ thi.</p>
+                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                </div>
             </div>
-            <div class="card">
-                <div class="thumb-badge">📘 ✍️</div>
-                <h4>Sổ tay Tổng hợp &amp; Đề cương Ôn tập</h4>
-                <p>Biên soạn tài liệu tóm tắt trọng tâm, câu hỏi luyện tập và ghi chú kiến thức cốt lõi phục vụ quá trình ôn luyện lớp 12.</p>
+
+            <div class="project-card">
+                <div class="project-visual pv-3">
+                    <span class="pv-chip">Dự án 03</span>
+                    <div class="pv-title">SỔ TAY &amp; ĐỀ CƯƠNG</div>
+                </div>
+                <div class="project-body">
+                    <h4>Sổ tay Tổng hợp &amp; Đề cương</h4>
+                    <div class="tech-line">Tài liệu học tập | Ôn luyện 12</div>
+                    <p>Biên soạn tài liệu tóm tắt trọng tâm, câu hỏi luyện tập và ghi chú kiến thức cốt lõi phục vụ quá trình ôn luyện lớp 12.</p>
+                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                </div>
             </div>
-            <div class="card">
-                <div class="thumb-badge">💻 🌐</div>
-                <h4>Trang Web Giới thiệu Bản thân</h4>
-                <p>Tự xây dựng giao diện hồ sơ cá nhân bằng HTML, CSS, JavaScript và xuất bản trực tuyến trên GitHub Pages để chia sẻ thông tin.</p>
+
+            <div class="project-card">
+                <div class="project-visual pv-4">
+                    <span class="pv-chip">Dự án 04</span>
+                    <div class="pv-title">PORTFOLIO CÁ NHÂN</div>
+                </div>
+                <div class="project-body">
+                    <h4>Trang Web Giới thiệu Bản thân</h4>
+                    <div class="tech-line">HTML5 | CSS3 | JavaScript</div>
+                    <p>Xây dựng giao diện hồ sơ cá nhân đáp ứng nhiều màn hình và xuất bản trực tuyến trên GitHub Pages để chia sẻ thông tin.</p>
+                    <a class="btn-live" href="#contact">XEM CHI TIẾT ↗</a>
+                </div>
             </div>
         </div>
     </section>
@@ -286,10 +478,5 @@
         <p class="sub">Email: phuongduyen12c1@gmail.com | Hồ sơ năng lực cá nhân</p>
     </footer>
 
-    <script>
-        function sayHello() {
-            alert("Cảm ơn bạn đã ghé thăm Portfolio của Nguyễn Đoàn Phương Duyên! Liên hệ qua email ở cuối trang nhé.");
-        }
-    </script>
 </body>
 </html>
